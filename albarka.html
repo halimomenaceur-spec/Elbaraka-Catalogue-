@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>عجائن البركة</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-dark: #0a1a0a;
+    --green-mid: #1a3d1a;
+    --green-bright: #3db33d;
+    --green-light: #6eda6e;
+    --orange: #ffa500;
+    --text: #e8f5e8;
+    --muted: #88bb88;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Naskh Arabic', serif;
+    background: linear-gradient(160deg, #0a1a0a 0%, #0f2a0f 40%, #0a180a 100%);
+    min-height: 100vh;
+    color: var(--text);
+    direction: rtl;
+  }
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(90deg, #0d220d, #1a3d1a, #0d220d);
+    border-bottom: 1px solid #3db33d30;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 4px 30px #00000060;
+    backdrop-filter: blur(12px);
+  }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo-icon {
+    width: 54px; height: 54px; border-radius: 12px;
+    background: linear-gradient(135deg, #1a5c1a, #2e8b2e, #3db33d);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; box-shadow: 0 4px 18px #00000050;
+    border: 2px solid #5cd65c40; position: relative; overflow: hidden; flex-shrink: 0;
+  }
+  .logo-icon::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #ff8c00, #ffa500);
+  }
+  .logo-text-main { font-size: 24px; font-weight: 900; color: #fff; line-height: 1.1; }
+  .logo-text-sub { font-size: 11px; color: #a8e6a3; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn { border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; cursor: pointer; font-family: 'Noto Naskh Arabic', serif; font-weight: 700; transition: opacity .2s, transform .1s; }
+  .btn:active { transform: scale(.97); }
+  .btn-green { background: linear-gradient(90deg, #2e8b2e, #3db33d); color: #fff; box-shadow: 0 3px 14px #2e8b2e60; }
+  .btn-ghost { background: #ffffff10; border: 1px solid #ffffff20; color: #aaa; font-weight: 400; }
+  .btn-danger { background: #cc222230; border: 1px solid #cc222260; color: #ff7070; font-weight: 400; }
+
+  /* ─── HERO ─── */
+  .hero { text-align: center; padding: 48px 24px 28px; position: relative; z-index: 1; }
+  .badge {
+    display: inline-block; background: #3db33d20; border: 1px solid #3db33d40;
+    border-radius: 50px; padding: 6px 18px; font-size: 12px; color: #6eda6e; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(28px,6vw,52px); font-weight: 900; color: #fff; margin-bottom: 12px; text-shadow: 0 4px 20px #00000060; }
+  .hero h1 span { background: linear-gradient(90deg,#3db33d,#6eda6e,#ffa500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 500px; margin: 0 auto 24px; line-height: 1.8; }
+  .search-wrap { display: flex; justify-content: center; }
+  #searchInput {
+    background: #ffffff0d; border: 1.5px solid #3db33d40; border-radius: 50px;
+    padding: 12px 24px; color: #fff; font-size: 15px; outline: none;
+    width: 100%; max-width: 380px; font-family: 'Noto Naskh Arabic', serif;
+    text-align: center; transition: border-color .2s;
+  }
+  #searchInput:focus { border-color: #3db33d80; }
+
+  /* ─── ADMIN BAR ─── */
+  .admin-bar {
+    background: #ff8c0015; border: 1px solid #ff8c0040; border-radius: 12px;
+    padding: 10px 18px; margin-bottom: 20px; color: #ffb84d; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ─── GRID ─── */
+  main { padding: 16px 24px 60px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+  /* ─── CARD ─── */
+  .card {
+    background: linear-gradient(160deg, #1e3d1e 0%, #162d16 100%);
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid #3db33d30;
+    box-shadow: 0 8px 40px #00000060;
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px #00000080; }
+  .card-img-wrap { position: relative; height: 220px; overflow: hidden; }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+  .card:hover .card-img-wrap img { transform: scale(1.04); }
+  .card-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, #162d16ee 0%, transparent 60%);
+  }
+  .card-badge {
+    position: absolute; bottom: 14px; right: 16px;
+    background: #2e8b2e99; backdrop-filter: blur(8px);
+    border-radius: 8px; padding: 4px 10px; font-size: 11px; color: #c8f0c4;
+  }
+  .card-admin-btns {
+    position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; z-index: 10;
+  }
+  .btn-sm { border: none; border-radius: 7px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: 'Noto Naskh Arabic', serif; }
+  .btn-edit { background: #ff8c00cc; color: #fff; }
+  .btn-del { background: #cc2222cc; color: #fff; }
+  .card-body { padding: 18px 20px 20px; }
+  .card-title { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+  .card-desc { font-size: 14px; color: #a8c8a4; line-height: 1.7; margin-bottom: 14px; }
+
+  /* recipe toggle */
+  .recipe-btn {
+    background: transparent; border: 1.5px solid #3db33d60; border-radius: 10px;
+    padding: 8px 16px; color: #6eda6e; font-size: 13px; cursor: pointer;
+    font-family: 'Noto Naskh Arabic', serif; width: 100%; text-align: right;
+    transition: background .2s; margin-bottom: 8px; display: block;
+  }
+  .recipe-btn.open { background: #1a5c1a; }
+  .recipe-box {
+    background: #0f1f0f; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    border: 1px solid #3db33d30; display: none;
+  }
+  .recipe-box pre { white-space: pre-wrap; font-size: 13px; color: #c8e8c4; font-family: 'Noto Naskh Arabic', serif; line-height: 1.9; direction: rtl; }
+
+  /* comments */
+  .comments-toggle {
+    background: transparent; border: none; padding: 4px 0; color: #6eda6e88;
+    font-size: 13px; cursor: pointer; font-family: 'Noto Naskh Arabic', serif; direction: rtl;
+  }
+  .comments-section { margin-top: 18px; border-top: 1px solid #ffffff15; padding-top: 16px; display: none; }
+  .comments-title { font-size: 14px; font-weight: 700; color: #a8e6a3; margin-bottom: 12px; }
+  .comment-item {
+    background: #ffffff08; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
+    border-right: 3px solid #3db33d;
+  }
+  .comment-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .comment-name { font-size: 13px; font-weight: 700; color: #c8f0c4; }
+  .comment-date { font-size: 11px; color: #ffffff50; }
+  .comment-text { font-size: 13px; color: #e8e8e8; line-height: 1.6; }
+  .comment-form { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .comment-form input, .comment-form textarea {
+    background: #ffffff10; border: 1px solid #ffffff20; border-radius: 8px;
+    padding: 9px 12px; color: #fff; font-size: 13px; outline: none; resize: vertical;
+    font-family: 'Noto Naskh Arabic', serif; direction: rtl; width: 100%;
+    transition: border-color .2s;
+  }
+  .comment-form input:focus, .comment-form textarea:focus { border-color: #3db33d60; }
+  .comment-submit {
+    background: linear-gradient(90deg, #2e8b2e, #3db33d); border: none; border-radius: 8px;
+    padding: 9px 20px; color: #fff; font-size: 13px; cursor: pointer; font-weight: 700;
+    font-family: 'Noto Naskh Arabic', serif; align-self: flex-start;
+  }
+
+  /* ─── EMPTY ─── */
+  .empty { text-align: center; padding: 60px 0; color: #4a7a4a; font-size: 18px; }
+
+  /* ─── MODAL BACKDROP ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: #000000cc; z-index: 1000;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: linear-gradient(160deg, #1a3a1a, #0f200f);
+    border-radius: 20px; padding: 28px 24px; max-width: 500px; width: 100%;
+    border: 1px solid #3db33d40; box-shadow: 0 20px 80px #00000080;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .modal-header h2 { color: #fff; font-size: 20px; }
+  .modal-close {
+    background: #ffffff15; border: none; border-radius: 8px; width: 32px; height: 32px;
+    color: #fff; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; margin-bottom: 6px; color: #a8e6a3; font-size: 13px; }
+  .field input, .field textarea {
+    width: 100%; background: #ffffff10; border: 1px solid #ffffff20; border-radius: 10px;
+    padding: 10px 12px; color: #fff; font-size: 14px; outline: none;
+    font-family: 'Noto Naskh Arabic', serif; direction: rtl; transition: border-color .2s;
+  }
+  .field input:focus, .field textarea:focus { border-color: #3db33d60; }
+  .upload-btn {
+    display: block; width: 100%; background: #2e8b2e50; border: 1.5px dashed #3db33d;
+    border-radius: 10px; padding: 12px; color: #6eda6e; cursor: pointer; font-size: 13px;
+    font-family: 'Noto Naskh Arabic', serif; text-align: center; margin-bottom: 6px;
+  }
+  .divider { text-align: center; color: #ffffff40; font-size: 12px; margin: 6px 0; }
+  #previewImg { border-radius: 10px; max-height: 120px; object-fit: cover; display: none; width: 100%; margin-top: 8px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+  .btn-cancel { background: #ffffff15; border: none; border-radius: 10px; padding: 10px 20px; color: #fff; cursor: pointer; font-size: 14px; font-family: 'Noto Naskh Arabic', serif; }
+  .btn-save { background: linear-gradient(90deg,#2e8b2e,#3db33d); border: none; border-radius: 10px; padding: 10px 24px; color: #fff; cursor: pointer; font-size: 14px; font-weight: 700; font-family: 'Noto Naskh Arabic', serif; }
+
+  /* ─── LOGIN MODAL ─── */
+  #loginModal .modal { text-align: center; max-width: 320px; }
+  .lock-icon { font-size: 40px; margin-bottom: 12px; }
+  #loginModal h3 { color: #fff; margin-bottom: 20px; font-size: 18px; }
+  #loginInput {
+    width: 100%; background: #ffffff10; border: 1.5px solid #ffffff20; border-radius: 10px;
+    padding: 11px 14px; color: #fff; font-size: 15px; outline: none; text-align: center;
+    font-family: 'Noto Naskh Arabic', serif; margin-bottom: 6px; transition: border-color .2s;
+  }
+  #loginInput.error { border-color: #cc2222; }
+  #loginError { color: #ff7070; font-size: 13px; margin-bottom: 10px; display: none; }
+  .login-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 20px;
+    border-top: 1px solid #3db33d20;
+    color: #4a7a4a; font-size: 13px; position: relative; z-index: 1;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+  .card { animation: fadeUp .5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌾</div>
+    <div>
+      <div class="logo-text-main">عجائن البركة</div>
+      <div class="logo-text-sub">أصالة، معرفة وتقاليد</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-green" id="addProductBtn" style="display:none" onclick="openAddModal()">➕ إضافة منتج</button>
+    <button class="btn btn-danger" id="logoutBtn" style="display:none" onclick="logout()">🔓 خروج</button>
+    <button class="btn btn-ghost" id="loginBtn" onclick="openLogin()">🔐 دخول المشرف</button>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="badge">🌾 منتجات طازجة يومياً</div>
+  <h1>عجائن <span>البركة</span></h1>
+  <p>من أجود أنواع القمح الصلب — نقدم لكم أشهى المنتجات مع وصفات الطبخ الأصيلة</p>
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="🔍 ابحث عن منتج..." oninput="renderProducts()" />
+  </div>
+</section>
+
+<!-- ═══ MAIN ═══ -->
+<main>
+  <div class="admin-bar" id="adminBar" style="display:none">
+    🛡️ أنت في وضع المشرف — يمكنك إضافة وتعديل وحذف المنتجات
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyMsg" style="display:none">😕 لا توجد منتجات تطابق بحثك</div>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>جميع الحقوق محفوظة © 2025 عجائن البركة — أصالة، معرفة وتقاليد 🌾</footer>
+
+
+<!-- ═══ LOGIN MODAL ═══ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="lock-icon">🔐</div>
+    <h3>دخول المشرف</h3>
+    <input type="password" id="loginInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') doLogin()" />
+    <div id="loginError">❌ كلمة المرور خاطئة</div>
+    <div class="login-actions">
+      <button class="btn-cancel" style="flex:1" onclick="closeLogin()">إلغاء</button>
+      <button class="btn-save" style="flex:1" onclick="doLogin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PRODUCT MODAL ═══ -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">➕ إضافة منتج جديد</h2>
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>اسم المنتج</label>
+      <input type="text" id="fName" placeholder="مثال: معكرونة إيطالية" />
+    </div>
+    <div class="field">
+      <label>وصف المنتج</label>
+      <input type="text" id="fDesc" placeholder="وصف مختصر عن المنتج..." />
+    </div>
+    <div class="field">
+      <label>وصفة الطبخ</label>
+      <textarea id="fRecipe" rows="6" placeholder="المقادير:&#10;• ...&#10;&#10;طريقة التحضير:&#10;1. ..."></textarea>
+    </div>
+    <div class="field">
+      <label>صورة المنتج</label>
+      <label class="upload-btn" for="fImgFile">📁 رفع صورة من الجهاز</label>
+      <input type="file" id="fImgFile" accept="image/*" style="display:none" onchange="previewFile(this)" />
+      <div class="divider">أو</div>
+      <input type="text" id="fImgUrl" placeholder="رابط الصورة (URL)" oninput="previewUrl(this.value)" dir="ltr" />
+      <img id="previewImg" alt="preview" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeProductModal()">إلغاء</button>
+      <button class="btn-save" onclick="saveProduct()">💾 حفظ المنتج</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── DATA ──
+const PASS = "barka2025";
+let isAdmin = false;
+let editId = null;
+let imgData = ""; // base64 or url for current modal
+
+let products = [
+  {
+    id: 1,
+    name: "معكرونة إيطالية",
+    description: "معكرونة طويلة فاخرة من أجود أنواع القمح الصلب، مناسبة لجميع الصلصات الإيطالية والعربية",
+    image: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80",
+    recipe: "المقادير:\n• 250 غ معكرونة البركة\n• 3 فصوص ثوم\n• علبة طماطم مهروسة\n• 2 ملعقة زيت زيتون\n• ملح وفلفل\n• ريحان طازج\n\nطريقة التحضير:\n1. اسلقي المعكرونة في ماء مملح لـ 8 دقائق.\n2. سخّني الزيت وأضيفي الثوم حتى يذهب.\n3. أضيفي الطماطم والبهارات واتركيها 15 دقيقة.\n4. اخلطي المعكرونة بالصوص وقدّميها ساخنة.",
+    comments: []
+  },
+  {
+    id: 2,
+    name: "فرفل ملوّن",
+    description: "فرفل بألوان الخضار الطبيعية، مثالي للسلطات والأطباق الباردة والساخنة",
+    image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80",
+    recipe: "المقادير:\n• 300 غ فرفل البركة الملون\n• فلفل رومي بألوان مختلفة\n• زيتون أسود\n• جبن فيتا\n• خل البلسمك وزيت زيتون\n\nطريقة التحضير:\n1. اسلقي الفرفل واتركيه يبرد.\n2. قطّعي الخضار والزيتون.\n3. اخلطي كل المكونات مع الجبن.\n4. رشّي الخل والزيت وقدّميها باردة.",
+    comments: []
+  }
+];
+
+// ── RENDER ──
+function renderProducts() {
+  const q = document.getElementById("searchInput").value.trim();
+  const filtered = products.filter(p => !q || p.name.includes(q) || p.description.includes(q));
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("emptyMsg");
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  grid.innerHTML = filtered.map((p, idx) => `
+    <div class="card" style="animation-delay:${idx * 0.08}s" id="card-${p.id}">
+      <div class="card-img-wrap">
+        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80'" />
+        <div class="card-img-overlay"></div>
+        <div class="card-badge">★★★★★ منتج مميز</div>
+        ${isAdmin ? `<div class="card-admin-btns">
+          <button class="btn-sm btn-edit" onclick="openEditModal(${p.id})">✏️ تعديل</button>
+          <button class="btn-sm btn-del" onclick="deleteProduct(${p.id})">🗑 حذف</button>
+        </div>` : ""}
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.name}</div>
+        <div class="card-desc">${p.description}</div>
+        <button class="recipe-btn" id="rbtn-${p.id}" onclick="toggleRecipe(${p.id})">🍳 عرض وصفة الطبخ</button>
+        <div class="recipe-box" id="rbox-${p.id}">
+          <pre>${p.recipe}</pre>
+        </div>
+        <button class="comments-toggle" onclick="toggleComments(${p.id})">▼ عرض التعليقات (${p.comments.length})</button>
+        <div class="comments-section" id="cbox-${p.id}">
+          <div class="comments-title">💬 التعليقات (${p.comments.length})</div>
+          <div id="clist-${p.id}">
+            ${p.comments.map(c => `
+              <div class="comment-item">
+                <div class="comment-header">
+                  <span class="comment-name">${c.name}</span>
+                  <span class="comment-date">${c.date}</span>
+                </div>
+                <div class="comment-text">${c.text}</div>
+              </div>`).join("")}
+          </div>
+          <div class="comment-form">
+            <input type="text" id="cname-${p.id}" placeholder="اسمك (اختياري)" />
+            <textarea id="ctext-${p.id}" rows="3" placeholder="اكتب تعليقك هنا..."></textarea>
+            <button class="comment-submit" onclick="addComment(${p.id})">إرسال التعليق ←</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleRecipe(id) {
+  const box = document.getElementById(`rbox-${id}`);
+  const btn = document.getElementById(`rbtn-${id}`);
+  const open = box.style.display === "block";
+  box.style.display = open ? "none" : "block";
+  btn.classList.toggle("open", !open);
+  btn.textContent = (open ? "🍳 عرض" : "🍳 إخفاء") + " وصفة الطبخ";
+}
+
+function toggleComments(id) {
+  const box = document.getElementById(`cbox-${id}`);
+  const open = box.style.display === "block";
+  box.style.display = open ? "none" : "block";
+}
+
+function addComment(productId) {
+  const nameEl = document.getElementById(`cname-${productId}`);
+  const textEl = document.getElementById(`ctext-${productId}`);
+  const text = textEl.value.trim();
+  if (!text) return;
+  const p = products.find(x => x.id === productId);
+  if (!p) return;
+  const now = new Date();
+  p.comments.push({
+    name: nameEl.value.trim() || "زائر",
+    text,
+    date: now.toLocaleDateString("ar-SA")
+  });
+  renderProducts();
+  // reopen comment sections
+  const cbox = document.getElementById(`cbox-${productId}`);
+  if (cbox) cbox.style.display = "block";
+}
+
+// ── ADMIN ──
+function openLogin() {
+  document.getElementById("loginModal").classList.add("open");
+  document.getElementById("loginInput").value = "";
+  document.getElementById("loginInput").classList.remove("error");
+  document.getElementById("loginError").style.display = "none";
+  setTimeout(() => document.getElementById("loginInput").focus(), 100);
+}
+function closeLogin() {
+  document.getElementById("loginModal").classList.remove("open");
+}
+function doLogin() {
+  const val = document.getElementById("loginInput").value;
+  if (val === PASS) {
+    isAdmin = true;
+    document.getElementById("loginModal").classList.remove("open");
+    document.getElementById("addProductBtn").style.display = "flex";
+    document.getElementById("logoutBtn").style.display = "flex";
+    document.getElementById("loginBtn").style.display = "none";
+    document.getElementById("adminBar").style.display = "flex";
+    renderProducts();
+  } else {
+    document.getElementById("loginInput").classList.add("error");
+    document.getElementById("loginError").style.display = "block";
+  }
+}
+function logout() {
+  isAdmin = false;
+  document.getElementById("addProductBtn").style.display = "none";
+  document.getElementById("logoutBtn").style.display = "none";
+  document.getElementById("loginBtn").style.display = "flex";
+  document.getElementById("adminBar").style.display = "none";
+  renderProducts();
+}
+
+// ── MODAL ──
+function clearModal() {
+  document.getElementById("fName").value = "";
+  document.getElementById("fDesc").value = "";
+  document.getElementById("fRecipe").value = "";
+  document.getElementById("fImgUrl").value = "";
+  document.getElementById("fImgFile").value = "";
+  document.getElementById("previewImg").style.display = "none";
+  document.getElementById("previewImg").src = "";
+  imgData = "";
+  editId = null;
+}
+function openAddModal() {
+  clearModal();
+  document.getElementById("modalTitle").textContent = "➕ إضافة منتج جديد";
+  document.getElementById("productModal").classList.add("open");
+}
+function openEditModal(id) {
+  clearModal();
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editId = id;
+  document.getElementById("modalTitle").textContent = "✏️ تعديل المنتج";
+  document.getElementById("fName").value = p.name;
+  document.getElementById("fDesc").value = p.description;
+  document.getElementById("fRecipe").value = p.recipe;
+  imgData = p.image;
+  if (p.image) {
+    const img = document.getElementById("previewImg");
+    img.src = p.image;
+    img.style.display = "block";
+  }
+  if (!p.image.startsWith("data:")) {
+    document.getElementById("fImgUrl").value = p.image;
+  }
+  document.getElementById("productModal").classList.add("open");
+}
+function closeProductModal() {
+  document.getElementById("productModal").classList.remove("open");
+  clearModal();
+}
+function previewFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    imgData = ev.target.result;
+    const img = document.getElementById("previewImg");
+    img.src = imgData;
+    img.style.display = "block";
+    document.getElementById("fImgUrl").value = "";
+  };
+  reader.readAsDataURL(file);
+}
+function previewUrl(url) {
+  imgData = url;
+  const img = document.getElementById("previewImg");
+  if (url) { img.src = url; img.style.display = "block"; }
+  else { img.style.display = "none"; }
+}
+function saveProduct() {
+  const name = document.getElementById("fName").value.trim();
+  const description = document.getElementById("fDesc").value.trim();
+  const recipe = document.getElementById("fRecipe").value.trim();
+  const image = imgData || document.getElementById("fImgUrl").value.trim();
+  if (!name || !image) { alert("يرجى إدخال اسم المنتج وصورته."); return; }
+  if (editId !== null) {
+    const p = products.find(x => x.id === editId);
+    if (p) { p.name = name; p.description = description; p.recipe = recipe; p.image = image; }
+  } else {
+    products.push({ id: Date.now(), name, description, recipe, image, comments: [] });
+  }
+  closeProductModal();
+  renderProducts();
+}
+function deleteProduct(id) {
+  if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
+  products = products.filter(p => p.id !== id);
+  renderProducts();
+}
+
+// close on backdrop click
+document.getElementById("loginModal").addEventListener("click", function(e){ if(e.target===this) closeLogin(); });
+document.getElementById("productModal").addEventListener("click", function(e){ if(e.target===this) closeProductModal(); });
+
+// init
+renderProducts();
+</script>
+</body>
+</html>
